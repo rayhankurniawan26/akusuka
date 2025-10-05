@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maukah kamu jadi pacarku? 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffeef5;
+      --card: #fff;
+      --accent: #ff7fa2;
+      --accent2: #ffb6c1;
+      --text: #3a2d3f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg) 0%, #ffe4ec 100%);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 340px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 20px;
+    }
+
+    h1 {
+      color: var(--text);
+      font-size: 22px;
+      margin: 10px 0 6px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #5c4e57;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 50px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: white;
+      left: 50%;
+      transform: translateX(-110%);
+      box-shadow: 0 4px 15px rgba(255,126,162,0.3);
+    }
+
+    #yesBtn:hover {
+      transform: translateX(-110%) scale(1.05);
+    }
+
+    #noBtn {
+      background: #e6e6e6;
+      color: #333;
+      right: 50%;
+      transform: translateX(110%);
+      transition: 0.3s ease;
+    }
+
+    /* Result section */
+    .result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 238, 245, 0.95);
+      z-index: 10;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .result h2 {
+      font-size: 26px;
+      color: var(--text);
+      margin-top: 15px;
+    }
+
+    .result p {
+      font-size: 15px;
+      color: #5c4e57;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff8aa6;
+      font-size: 22px;
+      animation: floatUp 2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.4);
+      }
+    }
+
+    /* Decorative love image */
+    .love-deco {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 80px;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    /* Big love image in result */
+    .big-heart {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      width: 100px;
+      opacity: 0.6;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Love Decoration -->
+  <img src="https://pngimg.com/uploads/heart/heart_PNG51336.png" alt="Love Deco" class="love-deco">
+
+  <div class="card" id="questionBox">
+    <img src="pngtree-cute-love-teddy-bear-png-image_6141310.png" alt="cute bears">
+    <h1>Maukah kamu jadi pacarku?</h1>
+    <p>Aku tahu ini tiba-tiba, tapi aku beneran suka kamu 🥺💖</p>
+    <div class="buttons">
+      <button id="yesBtn">Iya 😍</button>
+      <button id="noBtn">Nggak 🙈</button>
+    </div>
+  </div>
+
+  <div class="result" id="resultBox">
+    <img src="cute-teddy-bear-love-set-valentines-day-with-elements-filled-vector-free-png.webp" width="180">
+    <h2>I knew it 😍</h2>
+    <p>I’ve been waiting for this moment 💕</p>
+    <img src="https://pngimg.com/uploads/heart/heart_PNG51336.png" alt="Big Heart" class="big-heart">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionBox = document.getElementById("questionBox");
+    const resultBox = document.getElementById("resultBox");
+
+    // Tombol "No" kabur kalau disorot
+    noBtn.addEventListener("mouseover", () => {
+      const cardRect = questionBox.getBoundingClientRect();
+      const maxX = cardRect.width - noBtn.offsetWidth;
+      const maxY = cardRect.height - noBtn.offsetHeight;
+      const newX = Math.floor(Math.random() * maxX);
+      const newY = Math.floor(Math.random() * maxY);
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    });
+
+    // Klik Yes
+    yesBtn.addEventListener("click", () => {
+      questionBox.style.display = "none";
+      resultBox.style.display = "flex";
+      createHearts();
+    });
+
+    // Bikin hati beterbangan
+    function createHearts() {
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        document.body.appendChild(heart);
+
+        const x = Math.random() * window.innerWidth;
+        const y = window.innerHeight - 50;
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+
+        const size = Math.random() * 16 + 16;
+        heart.style.fontSize = `${size}px`;
+
+        heart.style.animationDuration = `${1.5 + Math.random()}s`;
+        heart.style.opacity = Math.random() + 0.4;
+
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
